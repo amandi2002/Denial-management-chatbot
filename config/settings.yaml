@@ -1,0 +1,37 @@
+# Non-secret application tuning. Environment variables (.env) override connection settings.
+retrieval:
+  dense_candidates: 16        # 12-20 candidates per brief
+  lexical_candidates: 16
+  rrf_k: 60
+  max_evidence_chunks: 4      # strongest 3-5 chunks within the 4B context budget
+  max_chunks_per_document: 3  # one policy may fill most slots when it is the governing one
+  # Relevance floors. "Applicable to the claim" is not "relevant to the question": a passage must be a
+  # real match in at least one retriever, and close to the best fused score, to be shown as evidence.
+  lexical_relative_floor: 0.2 # BM25 score must be >= 20% of the best BM25 score
+  dense_margin: 0.12          # cosine similarity must be within 0.12 of the best dense match
+  min_relative_score: 0.5     # fused score must be >= 50% of the best fused score
+  max_chunk_chars_in_prompt: 1400
+chunking:
+  target_tokens: 400          # 300-500 tokens
+  overlap_tokens: 60          # 40-80 token overlap
+  min_tokens: 40
+ingestion:
+  max_download_mb: 50
+  request_timeout_seconds: 30
+  max_retries: 2
+  allowed_content_types:
+    - application/pdf
+    - text/html
+    - text/plain
+    - text/csv
+    - application/vnd.openxmlformats-officedocument.spreadsheetml.sheet
+    - application/vnd.openxmlformats-officedocument.wordprocessingml.document
+  stale_after_days: 120
+  min_chars_per_pdf_page: 40  # below this, a page is flagged as possibly scanned (needs OCR)
+llm:
+  think: false                # never request or store chain-of-thought
+  seed: 7                     # fixed seed: identical prompt -> identical draft
+  queue_wait_seconds: 240     # how long a request waits for the single generation slot
+security:
+  chat_requests_per_minute: 20    # per client address
+  write_requests_per_minute: 120  # other state-changing requests per client address

@@ -1,0 +1,7 @@
+# Optional heavy dependencies (installed and verified in .venv, not required by the default code path).
+# Docling is only used when PDF_PARSER=docling AND its layout models were prefetched in an approved setup step.
+# torch/transformers/sentence-transformers are reserved for optional local reranking; not used by default.
+# CPU torch wheel: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+docling==2.159.1
+transformers==5.27.1
+sentence-transformers==6.3.0

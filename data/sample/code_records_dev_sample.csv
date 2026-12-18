@@ -1,0 +1,39 @@
+code_type,code,description,notes
+GROUP,CO,Contractual Obligations - amount for which the provider is financially liable; generally not billable to the patient,Dev sample paraphrase; verify against X12 claim adjustment group codes
+GROUP,PR,Patient Responsibility - amount that may be billed to the patient or insured,Dev sample paraphrase
+GROUP,OA,Other Adjustments - used when no other group code applies,Dev sample paraphrase
+GROUP,PI,Payer Initiated Reductions - payer-initiated adjustment that is not patient responsibility,Dev sample paraphrase
+CARC,1,Deductible amount,Dev sample paraphrase
+CARC,2,Coinsurance amount,Dev sample paraphrase
+CARC,3,Co-payment amount,Dev sample paraphrase
+CARC,4,The procedure code is inconsistent with the modifier used (or a required modifier is missing),Dev sample paraphrase
+CARC,11,The diagnosis is inconsistent with the procedure,Dev sample paraphrase
+CARC,16,Claim/service lacks information or has submission/billing error(s); see accompanying remark codes,Dev sample paraphrase
+CARC,18,Exact duplicate claim/service,Dev sample paraphrase
+CARC,22,This care may be covered by another payer per coordination of benefits,Dev sample paraphrase
+CARC,27,Expenses incurred after coverage terminated,Dev sample paraphrase
+CARC,29,The time limit for filing has expired,Dev sample paraphrase
+CARC,31,Patient cannot be identified as our insured,Dev sample paraphrase
+CARC,45,Charge exceeds fee schedule/maximum allowable or contracted/legislated fee arrangement,Dev sample paraphrase
+CARC,50,Non-covered service because it is not deemed a medical necessity by the payer,Dev sample paraphrase
+CARC,96,Non-covered charge(s); see accompanying remark codes,Dev sample paraphrase
+CARC,97,The benefit for this service is included in the payment/allowance for another service/procedure that has already been adjudicated,Dev sample paraphrase
+CARC,109,Claim/service not covered by this payer/contractor; send to the correct payer/contractor,Dev sample paraphrase
+CARC,119,Benefit maximum for this time period or occurrence has been reached,Dev sample paraphrase
+CARC,151,Payment adjusted because the payer deems the information submitted does not support this many/frequency of services,Dev sample paraphrase
+CARC,197,Precertification/authorization/notification/pre-treatment absent,Dev sample paraphrase
+CARC,204,This service/equipment/drug is not covered under the patient's current benefit plan,Dev sample paraphrase
+CARC,236,This procedure or procedure/modifier combination is not compatible with another procedure or procedure/modifier combination provided on the same day per NCCI or workers' compensation rules,Dev sample paraphrase
+CARC,252,An attachment/other documentation is required to adjudicate this claim/service,Dev sample paraphrase
+CARC,B7,This provider was not certified/eligible to be paid for this procedure/service on this date of service,Dev sample paraphrase
+RARC,M127,Missing patient medical record for this service,Dev sample paraphrase
+RARC,M51,Missing/incomplete/invalid procedure code(s),Dev sample paraphrase
+RARC,N54,Claim information is inconsistent with pre-certified/authorized services,Dev sample paraphrase
+RARC,N130,Consult plan benefit documents/guidelines for information about restrictions for this service,Dev sample paraphrase
+RARC,N290,Missing/incomplete/invalid rendering provider primary identifier,Dev sample paraphrase
+RARC,N362,The number of days or units of service exceeds our acceptable maximum,Dev sample paraphrase
+RARC,MA130,Claim contains incomplete and/or invalid information; no appeal rights because the claim is unprocessable; submit a new claim with complete/correct information,Dev sample paraphrase
+RARC,M80,Not covered when performed during the same session/date as a previously processed service for the patient,Dev sample paraphrase
+CARC,198,Precertification/notification/authorization/pre-treatment exceeded,Dev sample paraphrase
+RARC,M119,"Missing/incomplete/invalid/deactivated/withdrawn National Drug Code (NDC)",Dev sample paraphrase
+RARC,N115,This decision was based on a Local Coverage Determination (LCD),Dev sample paraphrase

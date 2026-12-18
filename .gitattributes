@@ -1,0 +1,42 @@
+# Normalize line endings: store LF in the repository.
+* text=auto eol=lf
+
+# Windows-only scripts must keep CRLF to run correctly in cmd.exe / PowerShell.
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# POSIX shell scripts must stay LF.
+*.sh text eol=lf
+
+# Source and config
+*.py   text diff=python
+*.ts   text
+*.tsx  text
+*.js   text
+*.json text
+*.yaml text
+*.yml  text
+*.toml text
+*.md   text diff=markdown
+*.csv  text
+*.txt  text
+*.html text diff=html
+*.css  text diff=css
+
+# Lockfiles: don't show noisy diffs, don't attempt merges
+frontend/package-lock.json -diff linguist-generated
+
+# Binary documents and assets (never alter bytes)
+*.pdf  binary
+*.docx binary
+*.xlsx binary
+*.xls  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.gif  binary
+*.ico  binary
+*.zip  binary
+*.db   binary
+*.sqlite binary

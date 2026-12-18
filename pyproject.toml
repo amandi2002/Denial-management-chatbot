@@ -1,0 +1,23 @@
+[tool.ruff]
+line-length = 180
+target-version = "py311"
+extend-exclude = []
+
+[tool.ruff.lint]
+# E/F: errors and pyflakes. I: import order. B: likely bugs. S: security (bandit rules). UP: modern syntax.
+select = ["E", "F", "I", "B", "S", "UP"]
+ignore = [
+  "E501",  # long lines are allowed up to line-length; a few literals exceed it
+  "B008",  # FastAPI's Depends()/File()/Form() in defaults is the framework's documented pattern
+  "S101",  # assert is used for internal invariants and in tests
+  "E731",  # small lambdas for callbacks
+  "UP042", # (str, Enum) is kept: StrEnum changes str()/format() output, which would alter stored values
+]
+
+[tool.ruff.lint.per-file-ignores]
+"backend/tests/*" = ["S", "B", "E402"]
+"scripts/*" = ["S603", "S607", "E402"]
+
+[tool.bandit]
+exclude_dirs = ["backend/tests", ".venv", "frontend"]
+skips = ["B101"]

@@ -1,0 +1,44 @@
+# Payer names as analysts type them -> one canonical name.
+# The canonical name must match the `payer` value used when importing that payer's documents
+# and in the past-fixes file. Aliases are matched case-insensitively on word boundaries.
+# `state` is filled in when the payer name itself implies one (e.g. BCBS of Texas).
+payers:
+  - name: Blue Cross Blue Shield of Texas
+    state: TX
+    aliases: [BCBS TX, BCBSTX, BCBS of Texas, BCBS Texas, Blue Cross Texas, Blue Cross of Texas, Blue Cross Blue Shield Texas, Blue Cross Blue Shield of Texas]
+  - name: UnitedHealthcare
+    aliases: [UHC, UnitedHealthcare, United Healthcare, United Health Care]
+  - name: Aetna
+    aliases: [Aetna]
+  - name: Cigna
+    aliases: [Cigna]
+  - name: Humana
+    aliases: [Humana]
+  - name: WellMed
+    aliases: [WellMed, Well Med]
+  - name: Texas Medicaid
+    state: TX
+    aliases: [Texas Medicaid, TX Medicaid, TMHP]
+  - name: Medicare
+    # Dropped when another payer is also named (e.g. "Humana Medicare Advantage").
+    aliases: [Original Medicare, Medicare Part B, Medicare FFS, Medicare fee-for-service, Novitas, Medicare]
+  # Fictional payers used by the synthetic sample policies.
+  - name: Lone Star Synthetic Health
+    state: TX
+    aliases: [Lone Star Synthetic Health, Lone Star Synthetic, LSSH]
+  - name: Gulf Coast Synthetic Care
+    state: TX
+    aliases: [Gulf Coast Synthetic Care, Gulf Coast Synthetic]
+
+# Plan / product types, checked longest first. The value is what is stored and matched.
+plan_types:
+  Medicare Advantage HMO: [Medicare Advantage HMO, MA HMO, MAPD HMO]
+  Medicare Advantage PPO: [Medicare Advantage PPO, MA PPO, MAPD PPO]
+  Medicare Advantage: [Medicare Advantage, MAPD, Medicare Replacement]
+  Medicaid Managed Care: [Medicaid Managed Care, Medicaid MCO, Texas STAR, STAR+PLUS, STAR Kids]
+  PPO: [PPO]
+  HMO: [HMO]
+  EPO: [EPO]
+  POS: [POS]
+  HDHP: [HDHP, High Deductible]
+  Exchange: [Marketplace, Exchange, ACA plan]

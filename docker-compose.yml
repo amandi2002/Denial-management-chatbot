@@ -1,0 +1,13 @@
+# OPTIONAL: a local Qdrant server for shared/multi-process use (QDRANT_MODE=server).
+# The default dev setup uses Qdrant embedded mode and needs no Docker.
+# Ollama is expected to run natively on the host (not containerized here).
+services:
+  qdrant:
+    image: qdrant/qdrant:v1.15.0
+    ports:
+      - "127.0.0.1:6333:6333"   # bound to localhost only
+    volumes:
+      - ./data/local/qdrant_server:/qdrant/storage
+    environment:
+      QDRANT__TELEMETRY_DISABLED: "true"
+    restart: unless-stopped
