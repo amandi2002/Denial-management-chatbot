@@ -35,3 +35,10 @@ llm:
 security:
   chat_requests_per_minute: 20    # per client address
   write_requests_per_minute: 120  # other state-changing requests per client address
+knowledge_packages:
+  # Folders (relative to the project root) loaded automatically at backend startup. Loading is
+  # incremental: unchanged documents, codes and cases are skipped by checksum / id. Remove an entry
+  # (or set enabled: false) to stop loading it; already-loaded data stays until deleted.
+  - path: PCP_and_Lab_Demo_V4
+    loader: pcp_lab_v4
+    enabled: true

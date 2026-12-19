@@ -1,0 +1,26 @@
+﻿question,case,note,outcome
+"BCBS TX PPO. Independent lab. OA-18 on 82947, DX R73.9. Compare prior cases and the evidence reviewed.",SYN-LAB-BC07,BC06,paid
+"BCBS TX PPO. Independent lab. OA-18 on 82947, DX R73.01. Compare prior cases and the evidence reviewed.",SYN-LAB-BC08,BC06,upheld
+"BCBS TX PPO. Independent lab. OA-18 on 82947, DX R73.9. Compare prior cases and the evidence reviewed.",SYN-LAB-BC11,BC06,upheld
+"UHC commercial PPO. Independent lab. CO-97 on 82947, DX R73.9. Compare prior cases and the evidence reviewed.",SYN-LAB-UH05,UH04,upheld
+"UHC commercial PPO. Independent lab. OA-18 on 82947, DX E11.65. Compare prior cases and the evidence reviewed.",SYN-LAB-UH09,UH07,paid
+"BCBS TX PPO. Independent lab. CO-151 on 83036, DX E11.9. Compare prior cases and the evidence reviewed.",SYN-LAB-BC05,BC03,upheld
+"BCBS TX PPO. Independent lab. CO-151 on 83036, DX E11.65. Compare prior cases and the evidence reviewed.",SYN-LAB-BC06,BC03,paid
+"BCBS TX PPO. Independent lab. CO-11 on 83036, DX R73.03. Compare prior cases and the evidence reviewed.",SYN-LAB-BC10,BC03,paid
+"Original Medicare. Independent lab. CO-50 on 83036, DX E11.9. Compare prior cases and the evidence reviewed.",SYN-LAB-MC01,MC03,upheld
+"Original Medicare. Independent lab. CO-50 on 83036, DX E11.65. Compare prior cases and the evidence reviewed.",SYN-LAB-MC02,MC03,paid
+"Original Medicare. Independent lab. CO-50 on 83036, DX Z13.1. Compare prior cases and the evidence reviewed.",SYN-LAB-MC03,MC04,pending
+"Original Medicare. Independent lab. CO-151 on 83036, DX E10.9. Compare prior cases and the evidence reviewed.",SYN-LAB-MC10,MC03,pending
+"UHC commercial PPO. Independent lab. CO-151 on 83036, DX E11.9. Compare prior cases and the evidence reviewed.",SYN-LAB-UH03,UH03,upheld
+"Original Medicare. Independent lab. CO-50 on 85025, DX R53.83. Compare prior cases and the evidence reviewed.",SYN-LAB-MC11,MC04,paid
+"UHC commercial PPO. Independent lab. OA-18 on 80061, DX E78.5. Compare prior cases and the evidence reviewed.",SYN-LAB-UH11,UH07,upheld
+"Original Medicare. Independent lab. CO-50 on 84443, DX E03.9. Compare prior cases and the evidence reviewed.",SYN-LAB-MC12,MC04,pending
+"UHC commercial PPO. Independent lab. CO-97 on 80048, DX I10. Compare prior cases and the evidence reviewed.",SYN-LAB-UH06,UH04,upheld
+"UHC commercial PPO. Independent lab. CO-4 on 80053, DX E78.5. Compare prior cases and the evidence reviewed.",SYN-LAB-UH13,UH06,paid
+"Original Medicare. Independent lab. CO-4 on 81003, DX R30.0. Compare prior cases and the evidence reviewed.",SYN-LAB-MC04,MC06,paid
+"Original Medicare. Independent lab. OA-18 on 81003, DX N39.0. Compare prior cases and the evidence reviewed.",SYN-LAB-MC06,MC06,upheld
+"UHC commercial PPO. Independent lab. OA-18 on 36415, DX E11.9. Compare prior cases and the evidence reviewed.",SYN-LAB-UH12,UH05,upheld
+"UHC commercial PPO. Independent lab. CO-97 on 36416, DX E11.9. Compare prior cases and the evidence reviewed.",SYN-LAB-UH07,UH05,upheld
+"UHC commercial PPO. Office lab. CO-4 on 80053, DX E78.5. Compare prior cases and the evidence reviewed.",SYN-LAB-UH08,UH06,paid
+"Original Medicare. Office lab. CO-11 on 81002, DX R35.0. Compare prior cases and the evidence reviewed.",SYN-LAB-MC05,MC06,paid
+"UHC commercial PPO. Office lab. CO-151 on 83037, DX E10.9. Compare prior cases and the evidence reviewed.",SYN-LAB-UH04,UH03,paid

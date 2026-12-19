@@ -57,7 +57,8 @@ class EvidenceItem:
     @property
     def page_or_section(self) -> str:
         parts = []
-        if self.page_start:
+        # A summary's own page numbers are meaningless; its section names the publisher's pages.
+        if self.page_start and not (self.doc_role == "policy_summary" and self.section):
             parts.append(f"p. {self.page_start}" if self.page_start == self.page_end or not self.page_end else f"pp. {self.page_start}-{self.page_end}")
         if self.section:
             parts.append(f"§ {self.section}")
@@ -98,6 +99,10 @@ def plan_matches(doc_products: list[str] | None, plan_type: str | None) -> bool 
         lv = v.lower()
         # "PPO" matches "Commercial PPO" but a plain commercial plan type never matches a Medicare/Medicaid product.
         if want == lv or (want in lv and not (_GOV.search(lv) and not _GOV.search(want))):
+            return True
+        # A more specific claim plan matches a broader document product of the same program
+        # ("Original Medicare FFS" claim, "Original Medicare" document), never across programs.
+        if lv in want and _GOV.search(lv) and _GOV.search(want) and "advantage" not in want and "advantage" not in lv:
             return True
     return False
 

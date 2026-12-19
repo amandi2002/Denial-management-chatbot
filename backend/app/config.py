@@ -58,6 +58,7 @@ class Settings(BaseSettings):
     api_token: str = ""  # optional bearer token; mandatory when API_HOST is not a loopback address
     enable_api_docs: bool = True
     pdf_parser: str = "pymupdf"
+    load_knowledge_packages: bool = True  # load config/settings.yaml knowledge_packages at startup
     max_upload_mb: int = 20
 
     # ---- derived helpers ----

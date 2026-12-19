@@ -68,7 +68,7 @@ class ImportMetadata(BaseModel):
     license_status: str | None = None  # importer attestation: permitted | licensed | manual
     access_notes: str | None = None
     deadline_rules: list[DeadlineRule] = Field(default_factory=list)
-    doc_key: str | None = None  # stable document key when policy_number is unknown
+    doc_key: str | None = None  # stable document key; takes precedence over policy_number for the doc_id
 
     @field_validator("products", "jurisdictions", "claim_types", "specialties", mode="before")
     @classmethod
@@ -147,7 +147,8 @@ def import_document(
     parsed = parse_bytes(up.safe_name, data, settings.pdf_parser, cfg.get("ingestion", {}).get("min_chars_per_pdf_page", 40))
     meta = _merge_metadata(meta, parsed.front_matter)
     title = meta.title or parsed.front_matter.get("pdf_title") or parsed.front_matter.get("html_title") or Path(up.safe_name).stem
-    doc_key = meta.policy_number or meta.doc_key or slugify(title)
+    # An explicit doc_key wins: two summaries of the same policy number are different documents, not versions.
+    doc_key = meta.doc_key or meta.policy_number or slugify(title)
     doc_id = f"{src.source_id}:{slugify(doc_key, 80)}"
     version_id = f"{doc_id}@{up.sha256[:16]}"
 

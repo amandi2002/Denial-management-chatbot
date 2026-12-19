@@ -102,7 +102,8 @@ def test_example_turn_uses_codes_sop_and_fixes_and_says_payer_policy_missing(see
     assert {"status", "context", "delta"} <= set(events)
     prompt = llm.calls[0]["messages"][-1]["content"]
     assert llm.calls[0]["messages"][0]["content"] == SYSTEM_PROMPT
-    assert "[F1] Payer: Blue Cross Blue Shield of Texas. Plan: PPO. Denial: CO-197 N54." in prompt and "[C2] CARC 197" in prompt
+    assert "[F1] SYN-FIX-001, SYNTHETIC example (fictional). Payer: Blue Cross Blue Shield of Texas. Plan: PPO. Denial: CO-197 N54." in prompt
+    assert "[C2] CARC 197" in prompt
     assert "Do not describe payer-specific rules" not in prompt  # SOP passages were found
 
 

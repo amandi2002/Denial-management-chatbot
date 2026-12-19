@@ -5,7 +5,7 @@
 #     ingestion_method is "http_download" AND the URL host is in allowed_domains.
 #   - Everything is defaulted to unknown/manual until an authorized person reviews terms.
 # ingestion_method: manual | http_download | api | none
-# doc_role: code_standard | governing_rule | plan_policy | internal_sop | synthetic
+# doc_role: code_standard | governing_rule | plan_policy | policy_summary | internal_sop | synthetic
 # schedule: refresh cadence for authorized public sources (none = no automatic refresh)
 # A source is never reported READY until validated documents exist in the index
 # (see GET /api/sources or `python scripts/ingest_sources.py report`).
@@ -429,6 +429,24 @@ sources:
     priority: 1
     allowed_domains: []
     notes: Workflow guidance only; not payer policy. Manual upload of approved documents.
+
+  # ---------- Knowledge packages (manually supplied, local-only) ----------
+  - <<: *defaults
+    id: PCP-LAB-V4
+    publisher: Laboratory and Family Medicine knowledge base V4 (independent summaries)
+    title: Family Medicine and Laboratory billing policy summaries (BCBS TX PPO, UHC commercial PPO, Original Medicare)
+    url: ""
+    source_type: policy_summary
+    doc_role: policy_summary
+    license_status: manual
+    priority: 2
+    allowed_domains: []
+    notes: >-
+      21 independent summaries of 14 official publisher documents (PCP_and_Lab_Demo_V4). Each summary carries the
+      original URL, document number, version and page references; the original PDFs are kept outside the index as
+      checksum-verified supporting references. Summaries are not the payer's own wording. Loaded automatically at
+      startup (see config/settings.yaml knowledge_packages). Synthetic historical cases from the same package are
+      stored as past fixes with data_origin=synthetic.
 
   # ---------- Synthetic development corpus (committed fixtures; NOT real policy) ----------
   - <<: *defaults

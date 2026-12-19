@@ -9,7 +9,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
-from app.api import chat, fixes, health, sources
+from app.api import chat, fixes, health, knowledge, sources
 from app.config import assert_local_llm, assert_safe_bind, ensure_data_dirs, get_app_config, get_settings
 from app.db.session import create_schema, session_scope
 from app.ingestion.registry import sync_registry
@@ -29,10 +29,46 @@ async def lifespan(_: FastAPI):
     with session_scope() as db:
         n = sync_registry(db)
     log.info("registry synced: %d sources; chat model %s; embed model %s", n, settings.ollama_chat_model, settings.ollama_embed_model)
+    _load_knowledge_packages()
     yield
     from app.services.runtime import set_runtime
 
     set_runtime(None)
+
+
+def _load_knowledge_packages() -> None:
+    """Load configured knowledge packages (fast: SQL and keyword index), then embed anything pending in
+    the background so the API is usable at once. Failures are logged; the app still starts."""
+    import threading
+
+    from app.knowledge import configured_packages, load_configured_packages
+
+    if not configured_packages():
+        return
+    try:
+        with session_scope() as db:
+            load_configured_packages(db)
+    except Exception as exc:  # never block startup on a package problem
+        log.error("knowledge packages not loaded: %s: %s", type(exc).__name__, str(exc)[:300])
+        return
+
+    def embed_pending() -> None:
+        from app.ingestion.pipeline import reindex_pending
+        from app.services.runtime import get_runtime
+
+        try:
+            rt = get_runtime()
+            if not rt.embedder.available():
+                log.info("embedding model unavailable; keyword and exact-code retrieval only until it is installed")
+                return
+            with session_scope() as db:
+                counts = reindex_pending(db, rt.embedder, rt.vector_store)
+            if counts.get("done") or counts.get("failed"):
+                log.info("background embedding: %s", counts)
+        except Exception as exc:
+            log.warning("background embedding failed: %s", type(exc).__name__)
+
+    threading.Thread(target=embed_pending, name="embed-pending", daemon=True).start()
 
 
 def create_app() -> FastAPI:
@@ -63,7 +99,7 @@ def create_app() -> FastAPI:
         log.error("unhandled error id=%s: %s", rid, type(exc).__name__)  # type only: messages can echo input
         return JSONResponse(status_code=500, content={"detail": f"Internal error ({type(exc).__name__}). Reference {rid}."})
 
-    for r in (health.router, chat.router, fixes.router, sources.router):
+    for r in (health.router, chat.router, fixes.router, sources.router, knowledge.router):
         app.include_router(r)
     return app
 

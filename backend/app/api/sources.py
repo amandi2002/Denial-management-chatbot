@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import datetime as dt
 import json
 
 from fastapi import APIRouter, Depends, File, Form, HTTPException, UploadFile
@@ -147,8 +148,10 @@ def evidence(chunk_id: str, db: Session = Depends(db_dep)):
 
 
 @router.get("/codes/{code_type}/{code}")
-def code_lookup(code_type: str, code: str, db: Session = Depends(db_dep)):
-    if code_type.upper() not in {"CARC", "RARC", "GROUP"}:
-        raise HTTPException(422, "code_type must be CARC, RARC or GROUP")
-    lk = lookup_code(db, code_type, code)
+def code_lookup(code_type: str, code: str, as_of: dt.date | None = None, db: Session = Depends(db_dep)):
+    from app.ingestion.code_tables import CODE_TYPES
+
+    if code_type.upper() not in CODE_TYPES:
+        raise HTTPException(422, f"code_type must be one of {', '.join(sorted(CODE_TYPES))}")
+    lk = lookup_code(db, code_type, code, as_of)
     return lk.__dict__ | {"ref": lk.ref}

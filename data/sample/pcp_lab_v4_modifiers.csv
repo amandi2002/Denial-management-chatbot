@@ -1,0 +1,9 @@
+modifier,description,related_notes,source
+90,"Review question: who performed the test and which laboratory billed it?",UH06,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"
+91,"Review question: was a second result needed for treatment?",BC06 / UH07,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"
+QW,"Review question: is this test system waived and does this code require QW?",MC06 / MC07,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"
+25,"Review question: was separate, significant problem management documented?",BC02 / UH02 / MC02,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"
+33,"Review question: does the service code itself already identify preventive care?",BC05,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"
+59,"Review question: is a distinct procedure supported by the record?",BC05 / UH07,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"
+93,"Review question: was the remote encounter audio only?",BC07,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"
+95,"Review question: did the visit use real-time audio and video?",BC07,"PCP_and_Lab_Guide_V4.pdf p. 5 (modifier review)"

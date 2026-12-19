@@ -133,17 +133,20 @@ class CodeRecord(Base):
     __tablename__ = "code_records"
     __table_args__ = (UniqueConstraint("code_type", "code", "version_label"),)
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
-    code_type: Mapped[str] = mapped_column(String(16), index=True)  # CARC | RARC | GROUP
+    code_type: Mapped[str] = mapped_column(String(16), index=True)  # CARC | RARC | GROUP | ICD-10-CM | CPT | HCPCS | MODIFIER
     code: Mapped[str] = mapped_column(String(16), index=True)
     description: Mapped[str] = mapped_column(Text)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     effective_from: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
     deactivated_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
+    # Last service date the loaded release covers (e.g. ICD-10-CM October release: through March 31).
+    # Outside [effective_from, valid_to] a release-bound code set answers "not verified for this date".
+    valid_to: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
     version_label: Mapped[str] = mapped_column(String(64))
     source_id: Mapped[str] = mapped_column(String(64))
     source_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
     license_status: Mapped[str] = mapped_column(String(32))
-    verification_status: Mapped[str] = mapped_column(String(48))  # official | unverified_dev_sample
+    verification_status: Mapped[str] = mapped_column(String(48))  # official | unverified_dev_sample | demo_label
     loaded_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
 
 
@@ -158,6 +161,41 @@ class IngestionJob(Base):
     error: Mapped[str | None] = mapped_column(Text, nullable=True)
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
     finished_at: Mapped[dt.datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class ReferenceDocument(Base):
+    """An original publisher document kept outside the index as a supporting reference
+    (e.g. the payer PDF a policy summary was written from). Checksum verified on load."""
+
+    __tablename__ = "reference_documents"
+    ref_id: Mapped[str] = mapped_column(String(32), primary_key=True)  # e.g. BC01
+    package: Mapped[str] = mapped_column(String(64), index=True)
+    publisher: Mapped[str] = mapped_column(String(100))
+    payer: Mapped[str] = mapped_column(String(100))
+    reference: Mapped[str] = mapped_column(String(100))  # policy / document number
+    topic: Mapped[str] = mapped_column(String(300))
+    version_label: Mapped[str] = mapped_column(String(200))
+    source_pages: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    file_path: Mapped[str | None] = mapped_column(String(500), nullable=True)  # relative to the package folder
+    pdf_pages: Mapped[int | None] = mapped_column(Integer, nullable=True)
+    url: Mapped[str] = mapped_column(String(500))
+    companion_url: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    sha256: Mapped[str | None] = mapped_column(String(64), nullable=True)
+    file_status: Mapped[str] = mapped_column(String(32), default="missing")  # verified | checksum_mismatch | missing
+    loaded_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
+
+
+class PolicyNoteLink(Base):
+    """Maps an indexed policy summary to its original document, page references and workflows."""
+
+    __tablename__ = "policy_note_links"
+    note_id: Mapped[str] = mapped_column(String(32), primary_key=True)  # e.g. BC06
+    package: Mapped[str] = mapped_column(String(64), index=True)
+    doc_id: Mapped[str] = mapped_column(String(128), index=True)
+    ref_id: Mapped[str | None] = mapped_column(String(32), nullable=True)  # ReferenceDocument.ref_id
+    focus: Mapped[str] = mapped_column(String(300))
+    source_pages: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    workflows: Mapped[list[Any]] = mapped_column(JSON, default=list)
 
 
 # --------------------------------------------------------------------------------------
@@ -183,6 +221,15 @@ class PastFix(Base):
     resolved_on: Mapped[dt.date | None] = mapped_column(Date, nullable=True)
     notes: Mapped[str | None] = mapped_column(Text, nullable=True)
     data_origin: Mapped[str] = mapped_column(String(16), default="synthetic")  # synthetic | internal
+    # Optional claim-line keys. When `procedure` is set the case takes part in exact case matching
+    # (payer, plan, workflow, setting, procedure, diagnosis, denial) instead of keyword scoring.
+    procedure: Mapped[str | None] = mapped_column(String(16), index=True, nullable=True)
+    diagnosis: Mapped[str | None] = mapped_column(String(16), nullable=True)
+    modifiers: Mapped[list[Any] | None] = mapped_column(JSON, nullable=True)
+    workflow: Mapped[str | None] = mapped_column(String(32), nullable=True)  # Laboratory | Family medicine
+    setting: Mapped[str | None] = mapped_column(String(32), nullable=True)  # Independent lab | Office lab | PCP office
+    service: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    linked_note: Mapped[str | None] = mapped_column(String(16), nullable=True)  # review note id, e.g. BC06
     created_at: Mapped[dt.datetime] = mapped_column(DateTime, default=utcnow)
 
 

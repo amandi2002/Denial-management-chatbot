@@ -1,12 +1,20 @@
+export type CodeType = "GROUP" | "CARC" | "RARC" | "ICD-10-CM" | "CPT" | "HCPCS" | "MODIFIER";
+
 export interface CodeInfo {
   ref: string;
-  code_type: "GROUP" | "CARC" | "RARC";
+  code_type: CodeType;
   code: string;
   found: boolean;
   description: string | null;
   verification_status: string;
   note: string | null;
+  notes?: string | null;
+  version_label?: string | null;
+  source_url?: string | null;
+  valid_to?: string | null;
 }
+
+export type EvidenceType = "official_summary" | "payer_document" | "internal_guidance" | "general_reference";
 
 export interface Source {
   ref: string;
@@ -22,6 +30,8 @@ export interface Source {
   scope: string;
   excerpt: string;
   matched_by: string[];
+  source_id?: string;
+  evidence_type?: EvidenceType;
 }
 
 export interface Fix {
@@ -45,6 +55,13 @@ export interface Fix {
   data_origin: "synthetic" | "internal";
   same_payer?: boolean;
   match_reasons?: string[];
+  procedure?: string | null;
+  diagnosis?: string | null;
+  modifiers?: string[];
+  workflow?: string | null;
+  setting?: string | null;
+  service?: string | null;
+  linked_note?: string | null;
 }
 
 export interface QueryContext {
@@ -56,10 +73,50 @@ export interface QueryContext {
   rarcs: string[];
   procedure_codes: string[];
   service_date: string | null;
+  diagnosis_codes?: string[];
+  modifiers?: string[];
+  setting?: string | null;
+}
+
+export interface ClaimLine {
+  workflow: string | null;
+  setting: string | null;
+  procedures: string[];
+  diagnoses: string[];
+  modifiers: string[];
+  case_search: "claim_line" | "keyword";
+}
+
+export interface Scenario {
+  question: string;
+  code: string;
+  service: string | null;
+  payer: string;
+  setting: string | null;
+  dx: string | null;
+  denial: string;
+  cases: { fix_ref: string; outcome: string }[];
+}
+
+export interface Workflow {
+  key: string;
+  title: string;
+  cases: number;
+  settings: Record<string, number>;
+  codes: { code: string; service: string | null }[];
+  scenarios: Scenario[];
+}
+
+export interface Catalog {
+  workflows: Workflow[];
+  diagnoses: { code: string; description: string; note: string | null; version: string; valid_from: string | null; valid_to: string | null }[];
+  modifiers: { code: string; description: string; note: string | null }[];
+  suggested: { label: string; question: string; follow_up?: string }[];
 }
 
 export interface Details {
   context: QueryContext;
+  claim_line?: ClaimLine;
   categories: string[];
   codes: CodeInfo[];
   sources: Source[];

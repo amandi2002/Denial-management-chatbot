@@ -225,16 +225,66 @@ function StatusTab() {
   );
 }
 
+interface OriginalDoc {
+  ref_id: string; publisher: string; reference: string; topic: string; version: string; source_pages: string | null;
+  file: string | null; pdf_pages: number | null; url: string; companion_url: string | null; file_status: string; summaries: string[];
+}
+
+function OriginalsTab() {
+  const [docs, setDocs] = useState<OriginalDoc[] | null>(null);
+  const [err, setErr] = useState<string | null>(null);
+  const [msg, setMsg] = useState<string | null>(null);
+  const load = useCallback(() => { api.get<OriginalDoc[]>("/knowledge/references").then(setDocs).catch((e) => setErr(e.message)); }, []);
+  useEffect(() => { load(); }, [load]);
+  const reload = async () => {
+    setMsg("Reloading…");
+    try {
+      const r = await api.post<{ status: string; path: string }[]>("/knowledge/reload");
+      setMsg(r.map((x) => `${x.path}: ${x.status}`).join("; ") || "No knowledge packages are configured.");
+      load();
+    } catch (e: any) { setMsg(e.message); }
+  };
+  const badge = { verified: "b-ok", checksum_mismatch: "b-bad", missing: "b-warn" } as Record<string, string>;
+  return (
+    <>
+      <div className="row">
+        <p className="muted">Original publisher documents behind the policy summaries. They are supporting references kept outside the search index;
+          the checksum of each local copy is verified when the knowledge package loads.</p>
+        <span className="spacer" /><button onClick={reload}>Reload packages</button>
+      </div>
+      {msg && <p className="muted small">{msg}</p>}
+      {err && <p className="error">{err}</p>}
+      {docs && docs.length === 0 && <p className="muted">No knowledge package with original documents is loaded.</p>}
+      {docs && docs.length > 0 && (
+        <div className="table-wrap"><table>
+          <thead><tr><th>ID</th><th>Document</th><th>Version</th><th>Pages used</th><th>Summaries</th><th>Local copy</th></tr></thead>
+          <tbody>{docs.map((d) => (
+            <tr key={d.ref_id}>
+              <td>{d.ref_id}</td>
+              <td><a href={d.url} target="_blank" rel="noreferrer noopener">{d.publisher} · {d.reference}</a><div className="small muted">{d.topic}</div></td>
+              <td className="small">{d.version}</td>
+              <td className="small">{d.source_pages ?? "—"}</td>
+              <td className="small">{d.summaries.join(", ") || "—"}</td>
+              <td><span className={`badge ${badge[d.file_status] ?? "b-muted"}`}>{label(d.file_status)}</span>
+                {d.file && <div className="small muted">{d.file}{d.pdf_pages ? ` · ${d.pdf_pages} pp.` : ""}</div>}</td>
+            </tr>))}
+          </tbody>
+        </table></div>
+      )}
+    </>
+  );
+}
+
 export default function KnowledgePage() {
-  const [tab, setTab] = useState<"fixes" | "sources" | "status">("fixes");
+  const [tab, setTab] = useState<"fixes" | "sources" | "originals" | "status">("fixes");
   return (
     <div className="page">
       <div className="tabs" role="tablist">
-        {([["fixes", "Past fixes"], ["sources", "Policies & SOPs"], ["status", "System status"]] as const).map(([k, t]) => (
+        {([["fixes", "Past fixes"], ["sources", "Policies & SOPs"], ["originals", "Original documents"], ["status", "System status"]] as const).map(([k, t]) => (
           <button key={k} role="tab" aria-selected={tab === k} className={tab === k ? "active" : ""} onClick={() => setTab(k)}>{t}</button>
         ))}
       </div>
-      {tab === "fixes" ? <FixesTab /> : tab === "sources" ? <SourcesTab /> : <StatusTab />}
+      {tab === "fixes" ? <FixesTab /> : tab === "sources" ? <SourcesTab /> : tab === "originals" ? <OriginalsTab /> : <StatusTab />}
     </div>
   );
 }

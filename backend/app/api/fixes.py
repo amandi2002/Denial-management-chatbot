@@ -20,7 +20,9 @@ def _fix(f: PastFix) -> dict:
     return {"id": f.id, "fix_ref": f.fix_ref, "payer": f.payer, "plan_type": f.plan_type, "state": f.state, "group_code": f.group_code,
             "carc": f.carc, "rarcs": f.rarcs or [], "category": f.category, "root_cause": f.root_cause, "fix_applied": f.fix_applied,
             "documents_used": f.documents_used, "outcome": f.outcome, "outcome_label": OUTCOME_LABEL.get(f.outcome, f.outcome),
-            "resolved_on": f.resolved_on.isoformat() if f.resolved_on else None, "notes": f.notes, "data_origin": f.data_origin}
+            "resolved_on": f.resolved_on.isoformat() if f.resolved_on else None, "notes": f.notes, "data_origin": f.data_origin,
+            "procedure": f.procedure, "diagnosis": f.diagnosis, "modifiers": list(f.modifiers or []), "workflow": f.workflow,
+            "setting": f.setting, "service": f.service, "linked_note": f.linked_note}
 
 
 @router.get("/fixes")

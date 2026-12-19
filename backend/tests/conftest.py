@@ -29,6 +29,7 @@ os.environ.update({
     "ALLOWED_HOSTS": "127.0.0.1,localhost,testserver",
     "API_TOKEN": "",
     "API_HOST": "127.0.0.1",
+    "LOAD_KNOWLEDGE_PACKAGES": "false",  # tests load the PCP/Lab package explicitly (test_pcp_lab.py)
 })
 
 from app.config import get_settings  # noqa: E402

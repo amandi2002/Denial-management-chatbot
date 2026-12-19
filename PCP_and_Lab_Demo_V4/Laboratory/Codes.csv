@@ -1,0 +1,13 @@
+﻿code,service,example_settings,example_DX_only,denials,policy_notes,cases,sample_question
+82947,Glucose,Independent lab,R73.9 / R73.01 / E11.65,CO-97 / OA-18,BC06 / UH04 / UH07,SYN-LAB-BC07 / SYN-LAB-BC08 / SYN-LAB-BC11 / SYN-LAB-UH05 / SYN-LAB-UH09,"BCBS TX PPO. Independent lab. OA-18 on 82947, DX R73.9. Compare prior cases and the evidence reviewed."
+83036,HbA1c,Independent lab,E11.9 / E11.65 / R73.03 / Z13.1 / E10.9,CO-11 / CO-151 / CO-50,BC03 / MC03 / MC04 / UH03,SYN-LAB-BC05 / SYN-LAB-BC06 / SYN-LAB-BC10 / SYN-LAB-MC01 / SYN-LAB-MC02 / SYN-LAB-MC03 / SYN-LAB-MC10 / SYN-LAB-UH03,"BCBS TX PPO. Independent lab. CO-151 on 83036, DX E11.9. Compare prior cases and the evidence reviewed."
+85025,CBC with automated differential,Independent lab,R53.83,CO-50,MC04,SYN-LAB-MC11,"Original Medicare. Independent lab. CO-50 on 85025, DX R53.83. Compare prior cases and the evidence reviewed."
+80061,Lipid panel,Independent lab,E78.5,OA-18,UH07,SYN-LAB-UH11,"UHC commercial PPO. Independent lab. OA-18 on 80061, DX E78.5. Compare prior cases and the evidence reviewed."
+84443,Thyroid-stimulating hormone (TSH),Independent lab,E03.9,CO-50,MC04,SYN-LAB-MC12,"Original Medicare. Independent lab. CO-50 on 84443, DX E03.9. Compare prior cases and the evidence reviewed."
+80048,Basic metabolic panel,Independent lab,I10,CO-97,UH04,SYN-LAB-UH06,"UHC commercial PPO. Independent lab. CO-97 on 80048, DX I10. Compare prior cases and the evidence reviewed."
+80053,Comprehensive metabolic panel,Independent lab / Office lab,E78.5,CO-4,UH06,SYN-LAB-UH13 / SYN-LAB-UH08,"UHC commercial PPO. Independent lab. CO-4 on 80053, DX E78.5. Compare prior cases and the evidence reviewed."
+81003,"Automated urinalysis, no microscopy",Independent lab,R30.0 / N39.0,CO-4 / OA-18,MC06,SYN-LAB-MC04 / SYN-LAB-MC06,"Original Medicare. Independent lab. CO-4 on 81003, DX R30.0. Compare prior cases and the evidence reviewed."
+36415,Venous blood collection,Independent lab,E11.9,OA-18,UH05,SYN-LAB-UH12,"UHC commercial PPO. Independent lab. OA-18 on 36415, DX E11.9. Compare prior cases and the evidence reviewed."
+36416,Capillary blood collection,Independent lab,E11.9,CO-97,UH05,SYN-LAB-UH07,"UHC commercial PPO. Independent lab. CO-97 on 36416, DX E11.9. Compare prior cases and the evidence reviewed."
+81002,"Manual urinalysis, no microscopy",Office lab,R35.0,CO-11,MC06,SYN-LAB-MC05,"Original Medicare. Office lab. CO-11 on 81002, DX R35.0. Compare prior cases and the evidence reviewed."
+83037,"HbA1c, specified point-of-care method",Office lab,E10.9,CO-151,UH03,SYN-LAB-UH04,"UHC commercial PPO. Office lab. CO-151 on 83037, DX E10.9. Compare prior cases and the evidence reviewed."

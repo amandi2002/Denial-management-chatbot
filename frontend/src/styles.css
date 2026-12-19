@@ -148,6 +148,59 @@ td > .badge:first-child { margin-left: 0; }
 .kv dt { color: var(--muted); }
 .kv dd { margin: 0; overflow-wrap: anywhere; }
 
+/* billing workflow picker (chat start page) */
+.empty { padding: 18px 0 12px; }
+.empty h2 { margin: 0 0 6px; }
+.empty > .muted { max-width: 720px; margin: 0 auto 18px; font-size: 0.9rem; }
+.pickers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; text-align: left; }
+.pick { --ink: #006c68; --wash: #eaf8f4; display: flex; flex-direction: column; min-width: 0; border: 1px solid #d8e4e7; border-top: 4px solid var(--ink);
+  border-radius: 10px; background: #fff; padding: 16px; }
+.pick-pcp { --ink: #494383; --wash: #f3f1fc; }
+.pick-top { font-size: 0.65rem; color: var(--ink); font-weight: 700; letter-spacing: 1.2px; }
+.pick h3 { font-size: 1.25rem; margin: 4px 0 2px; }
+.pick-sub { font-size: 0.78rem; color: var(--muted); }
+.pick-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin: 14px 0; }
+.pick-grid button { border: 1px solid transparent; color: var(--ink); background: var(--wash); font: 600 0.78rem Consolas, monospace; padding: 7px 0; }
+.pick-grid button[aria-pressed="true"], .pick .pick-go { color: #fff; background: var(--ink); border-color: var(--ink); }
+.pick-grid button:hover:not([aria-pressed="true"]) { box-shadow: 0 0 0 1px var(--ink); background: var(--wash); }
+.pick label { color: var(--ink); font-weight: 600; font-size: 0.82rem; }
+.pick select { display: block; width: 100%; margin-top: 6px; font-size: 0.78rem; }
+.pick p { margin: 12px 0 6px; font-size: 0.85rem; line-height: 1.5; }
+.pick .pick-cases { color: var(--muted); font-size: 0.76rem; margin: 0 0 14px; }
+.pick .pick-go { width: 100%; margin-top: auto; padding: 9px; font-weight: 600; }
+.pick .pick-go:hover { filter: brightness(1.1); background: var(--ink); }
+.suggested { text-align: left; margin-top: 18px; }
+.suggested h3 { font-size: 0.95rem; margin: 0; }
+.examples button { display: flex; flex-direction: column; gap: 3px; text-align: left; line-height: 1.4; }
+.examples button span { font-size: 0.82rem; }
+.dx-ref { text-align: left; margin-top: 16px; }
+.dx-ref summary { cursor: pointer; color: var(--primary); font-size: 0.88rem; }
+.dx-ref h4 { margin: 12px 0 0; font-size: 0.88rem; }
+
+/* claim line and previous fixes in answers */
+.claim-line { border: 1px solid var(--border); background: var(--surface-2); border-radius: var(--radius); padding: 8px 12px; margin: 0 0 10px; font-size: 0.86rem; }
+.claim-line ul { margin: 4px 0 0; padding-left: 18px; }
+.claim-line li { margin: 2px 0; }
+.cl-head { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+.b-lab { background: #eaf8f4; color: #006c68; border-color: #b5e0d7; }
+.b-pcp { background: #f3f1fc; color: #494383; border-color: #d3cdee; }
+.bad-text { color: var(--bad); }
+.fm-history { margin: 0 0 12px; }
+.fm-hdr { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; color: var(--fix); font-size: 0.82rem; }
+.fm-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 10px; margin-top: 6px; }
+button.fm-case { border: 1px solid #d7d0e9; background: #fbfaff; padding: 12px; display: flex; flex-direction: column; gap: 7px; text-align: left;
+  line-height: 1.45; color: var(--text); white-space: normal; font-size: 0.82rem; }
+button.fm-case:hover { background: #f5f1ff !important; border-color: #9682bf; }
+.fm-case .fm-hdr { width: 100%; }
+.fm-label { display: block; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.6px; color: var(--fix); font-weight: 700; }
+.fm-link { color: var(--fix); font-weight: 600; margin-top: auto; }
+.follow-up { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 10px; }
+.follow-up button { font-size: 0.82rem; }
+
+@media (max-width: 940px) {
+  .pickers { grid-template-columns: minmax(0, 1fr); }
+}
+
 @media (max-width: 800px) {
   .chat-layout { grid-template-columns: minmax(0, 1fr); }
   .history { display: none; position: fixed; top: var(--top-h); left: 0; bottom: 0; width: 280px; z-index: 15; box-shadow: 4px 0 16px rgba(0, 0, 0, 0.15); }

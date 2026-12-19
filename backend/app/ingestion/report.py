@@ -11,7 +11,8 @@ from app.config import get_app_config
 from app.db.models import Chunk, CodeRecord, SourceRecord, SourceVersion, utcnow
 from app.ingestion.registry import AUTOMATABLE_LICENSES
 
-CODE_TABLE_SOURCES = {"X12-CARC": ("code_records", "CARC"), "X12-RARC": ("code_records", "RARC"), "X12-OTHER": ("code_records", "GROUP")}
+CODE_TABLE_SOURCES = {"X12-CARC": ("code_records", "CARC"), "X12-RARC": ("code_records", "RARC"), "X12-OTHER": ("code_records", "GROUP"),
+                      "ICD10-CMS": ("code_records", "ICD-10-CM")}
 
 
 def _structured_count(db: Session, source_id: str) -> int:

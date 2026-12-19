@@ -1,0 +1,98 @@
+LABORATORY AND FAMILY MEDICINE DEMO V4  |  19 DEC 2026
+
+Use this add-on with the configured amandi2002/Denial-management-chatbot
+repository. Keep the package and publisher documents private. Use fictional
+claims only. The data contains no actual patient or employer claim history.
+
+RUN ON WINDOWS
+
+1. Extract the ZIP. Put PCP_and_Lab_Demo_V4 directly beside start.cmd.
+   The folder should contain demo.py, Notes and Sample_previous_fixes.csv.
+   Use the repository's usual .venv, installed frontend dependencies and
+   local Ollama setup. Stop the regular app to free ports 8000 and 5173.
+
+2. Start Ollama with qwen3.5:4b and bge-m3 installed. Double-click Start_Demo.cmd
+   inside the V4 folder. Open http://127.0.0.1:5173 after the API starts.
+   Press Ctrl+C in the launcher to stop it. For diagnostics, run from the root
+
+   .\.venv\Scripts\python.exe PCP_and_Lab_Demo_V4\demo.py --check
+
+   This checks retrieval in memory without starting the server or using a model.
+   The regular start.cmd continues to run the unchanged original application.
+
+3. Select Review lab denial for the BCBS Texas glucose example or Review
+   PCP denial for the UHC office visit. Both retrieve two prior outcomes.
+   Use New chat for each different claim. The menu lists every scenario in
+   the chosen workflow. Each code button selects the first matching scenario.
+   Try 83036 with Medicare CO-50 and E11.65, then ask
+   "What if the documented DX was E11.9 instead?" Verify the existing record.
+   Never change a diagnosis to obtain payment.
+
+TWO WORKFLOWS
+
+Laboratory       12 codes and 25 cases (22 independent, 3 office lab)
+Family_Medicine  10 codes and 15 cases (primary care professional billing)
+
+Each folder contains Codes.csv, Previous_fixes.csv, Case_questions.csv,
+DX_examples.csv and Policy_index.csv. These are filtered views of the demo
+data. Paths in the policy indexes are relative to the root of the V4 folder.
+The launcher uses the combined files at the root and the two policy and code
+indexes. Keep the folder intact. Do not import the views separately.
+
+Type "Independent lab", "Office lab" or "PCP office" to limit historical
+examples by billing setting. Omitting it allows comparisons across settings.
+The setting is a fictional case label, not a place-of-service determination.
+Use a single disputed line per question. A single-workflow procedure list
+limits policy evidence to that workflow. A mixed list may show both.
+The 11 laboratory and 10 PCP notes describe selected topics, not a full set
+of payer policies for every code. A previous outcome is not a coverage rule.
+
+WHAT THE LAUNCHER DOES
+
+It uses the repository backend and React frontend with demo-only Python and
+Vite adapters loaded in memory. There are no source edits or migrations to
+the regular app. Separate SQLite, raw notes and Qdrant storage are created in
+data/local/pcp_lab_demo_v4. It loads 21 independent summaries, 40 synthetic
+cases and the repository's UNVERIFIED example denial tables. The separate
+19-code ICD-10-CM lookup uses the CMS October 2026 release. Source PDFs stay
+outside the index. No prior demo import, approved-source override, seed_demo.py
+or manual upload is needed. Do not use the standard fixes CLI for this CSV.
+That path can label imported examples as internal. The V4 loader marks them
+synthetic. Existing demo case IDs are skipped on restart.
+
+The case search compares the supplied payer, supported plan, CARC, billed
+procedure and diagnosis. It checks the group and state when supplied. Modifiers
+and remark codes are review context, not additional case filters. Up to three
+examples are shown in ID order. A missing diagnosis allows broader examples
+with a warning. For an exact comparison, provide one DX for the disputed
+line. Use dotted ICD-10-CM codes or label compact forms such as DX E1165.
+Use BCBS TX PPO, UHC commercial PPO or Original Medicare. Avoid ambiguous
+plan names. Case retrieval uses only the packaged synthetic examples. It does
+not train the model, infer a win rate or automatically include later UI uploads.
+A linked note is a review aid, subject to the original eligibility filters.
+Note activation is December 19, 2026. Use this demo date or omit the date.
+For historical claims or other editions obtain the applicable sources first.
+
+FILES
+Sample_previous_fixes.csv    40 fictional billing histories and their evidence
+DX_reference.csv             19 verified descriptions plus independent review tips
+Case_questions.csv           Case tests with expected IDs, related notes and outcomes
+Demo_questions.csv           Original 32 policy retrieval and exclusion tests
+Sources.csv                  Official links, versions, PDF paths and checksums
+Note_index.csv               Maps the 21 independent summaries to original sources
+Originals                    12 full PDFs plus 2 CMS excerpts, for reference
+Notes                        21 summaries with lab and office scope
+
+DX source: https://www.cms.gov/medicare/coding-billing/icd-10-codes
+The October edition covers the example service dates October 1, 2026 through
+March 31, 2027. Use the official guidelines for accurate outpatient coding.
+CARC source: https://x12.org/codes/claim-adjustment-reason-codes
+Denial codes in example cases are illustrative. Check actual remittance text,
+plan terms, group participation and records before making a billing decision.
+The BCBS Texas lab management example applies only to participating ASO groups.
+A Medicare screening benefit cannot be determined from the monitoring NCD.
+
+Tested against the connected repository's master source as read on Dec 19,
+2026. The adapters depend on the current Python functions and React component
+structure. Re-run the checks after repository updates. Live Qwen wording and
+BGE-M3 ranking were not verified. The UI can show records without generation.

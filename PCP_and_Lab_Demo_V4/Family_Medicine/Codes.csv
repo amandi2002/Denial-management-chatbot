@@ -1,0 +1,11 @@
+﻿code,service,example_settings,example_DX_only,denials,policy_notes,cases,sample_question
+99214,Established patient visit,PCP office,I10 / E78.5,CO-97,UH02 / BC02 / MC02,SYN-FM-UH01 / SYN-FM-BC03 / SYN-FM-MC07 / SYN-FM-UH02,"UHC commercial PPO. PCP office. CO-97 on 99214, DX I10. With a preventive visit. Compare prior cases and the evidence reviewed."
+99203,New patient visit,PCP office,J06.9,CO-50,BC04,SYN-FM-BC12,"BCBS TX PPO. PCP office. CO-50 on 99203, DX J06.9. Compare prior cases and the evidence reviewed."
+99204,New patient visit,PCP office,J06.9,CO-50,BC04,SYN-FM-BC01,"BCBS TX PPO. PCP office. CO-50 on 99204, DX J06.9. Compare prior cases and the evidence reviewed."
+99212,Established patient visit,PCP office,J06.9,CO-4,BC07,SYN-FM-BC09,"BCBS TX PPO. PCP office. CO-4 on 99212, DX J06.9. Compare prior cases and the evidence reviewed."
+99213,Established patient visit,PCP office,R05.9 / R53.83 / E03.9,CO-4 / CO-50,BC05 / MC01 / UH01,SYN-FM-BC04 / SYN-FM-MC09 / SYN-FM-UH10,"BCBS TX PPO. PCP office. CO-4 on 99213, DX R05.9. Compare prior cases and the evidence reviewed."
+99215,Established patient visit,PCP office,I10,CO-50,BC04,SYN-FM-BC02,"BCBS TX PPO. PCP office. CO-50 on 99215, DX I10. Compare prior cases and the evidence reviewed."
+99396,"Preventive visit, established adult 40–64",PCP office,Z00.00,CO-4,BC05,SYN-FM-BC13,"BCBS TX PPO. PCP office. CO-4 on 99396, DX Z00.00. Compare prior cases and the evidence reviewed."
+G0438,Initial annual wellness visit,PCP office,Z00.00,CO-151,MC02,SYN-FM-MC13,"Original Medicare. PCP office. CO-151 on G0438, DX Z00.00. Compare prior cases and the evidence reviewed."
+G0439,Subsequent annual wellness visit,PCP office,Z00.01,CO-151,MC02,SYN-FM-MC14,"Original Medicare. PCP office. CO-151 on G0439, DX Z00.01. Compare prior cases and the evidence reviewed."
+G2211,Office visit complexity add-on,PCP office,E11.9,CO-97,MC05,SYN-FM-MC08,"Original Medicare. PCP office. CO-97 on G2211, DX E11.9. Compare prior cases and the evidence reviewed."

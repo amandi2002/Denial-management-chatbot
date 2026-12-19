@@ -6,26 +6,52 @@ A local chatbot for US healthcare denial management. Ask it something like *"I h
 - **Policies and SOPs** that you have indexed, filtered to the payer, plan and date before ranking, cited as `[P1]`.
 - **Your team's past fixes**: a separate table of how earlier denials were resolved, matched on the same denial code first and the same payer second, cited as `[F1]`.
 
+It also carries an integrated **Laboratory and Family Medicine knowledge base** (`PCP_and_Lab_Demo_V4`, see [below](#laboratory-and-family-medicine-knowledge-base)) for BCBS TX PPO, UHC commercial PPO and Original Medicare, with exact CPT/HCPCS, ICD-10-CM and modifier lookups and claim-line matching of 40 synthetic previous fixes.
+
 Chats are saved, so you can return to them, rename them or delete them, and follow-up questions keep the payer, plan and code from earlier in the chat ("what if it was an HMO plan instead?").
 
 > This is decision support. It never submits claims, appeals or portal requests and never changes codes. Every answer needs review before you act on it. Use synthetic or de-identified details only (`ALLOW_REAL_PHI=false`); the chat rejects messages that look like member IDs, SSNs, dates of birth or phone numbers. Local inference alone is not HIPAA compliance.
 
-## Status (verified on this machine, 18 Dec 2026)
+## Status (verified on this machine, 19 Dec 2026)
 
 | Item | State |
 |---|---|
 | Run | `start.cmd` starts the backend (127.0.0.1:8000) and frontend (127.0.0.1:5173) |
-| Backend tests | 81 passed, offline (scripted model and embedder, in-memory SQLite and Qdrant) |
+| Backend tests | 177 passed, offline (scripted model and embedder, in-memory SQLite and Qdrant), including 96 for the Lab/PCP knowledge base: all 40 cases, all 19 diagnosis lookups, payer/plan/workflow separation, follow-ups, unsupported questions, incremental reload |
+| Lab/PCP package checks | The package's own `checks.py` passes unchanged against the integrated pipeline (`scripts/check_pcp_lab.py`): 40 cases, 4 setting checks, 19 DX lookups, 10 exclusions, 3 follow-ups, 32 policy retrievals. 14/14 original PDFs checksum-verified |
 | Static checks | `ruff` and `bandit` clean |
 | Frontend | Typecheck clean; production build succeeds |
 | Models | `qwen3.5:4b` (answers) and `bge-m3` (embeddings) through the local Ollama service |
 | Evaluation | 35 labelled synthetic questions, 88/88 deterministic checks pass ([docs/evaluation_report.md](docs/evaluation_report.md)) |
-| Real-model check | The example question above and an HMO follow-up were answered by `qwen3.5:4b` with no validator warnings, in about 2 minutes each (about 6 tokens per second on CPU) |
+| Real-model check | 19 Dec: through `start.cmd`, `bge-m3` embedded the 21 summaries at startup and `qwen3.5:4b` answered 8 Lab/PCP questions (lab duplicate, PCP preventive + E/M, Medicare HbA1c and its DX follow-up, modifier 25, unsupported Aetna) in 2–3 minutes each (about 7 tokens per second on CPU), citing the right payer summaries and synthetic cases. Two further turns timed out while the computer was asleep and fell back to the records-only view |
 | Past fixes | 33 **synthetic** examples (`data/sample/past_fixes.csv`). Replace them with your team's de-identified history |
 | Knowledge base | Synthetic payer documents and two synthetic internal SOPs. Every real CMS, X12 and payer source is BLOCKED pending licence review ([docs/source_inventory.md](docs/source_inventory.md)) |
 | Code tables | 38 unverified development-sample descriptions, labelled as such in every answer. No official X12 list is loaded |
 
 **About the example question:** no BCBS of Texas policy is indexed, because the real one has not been licence-reviewed and inventing one is not allowed. The answer therefore says so at the top, and relies on the CO-197 description, the internal SOP and the BCBS TX past fixes. Import the BCBS TX provider manual or prior-authorization policy on the Knowledge page and the next answer will cite it.
+
+## Laboratory and Family Medicine knowledge base
+
+Loaded automatically by the normal `start.cmd` startup from the `PCP_and_Lab_Demo_V4` folder (configured under `knowledge_packages` in `config/settings.yaml`; set `LOAD_KNOWLEDGE_PACKAGES=false` to skip). Loading is incremental: unchanged summaries are skipped by checksum, a corrected summary replaces its earlier text, code lists are rewritten only when they change, and cases are keyed by case ID. New summaries are embedded with `bge-m3` in the background after startup.
+
+| Package content | Where it goes |
+|---|---|
+| 21 policy summaries (`Notes/`) | Policy index as source `PCP-LAB-V4`, type *independent summary of official payer guidance*, with payer, plan, state, document number, version, page references and the original URL |
+| 14 original documents (`Originals/`, `Sources.csv`) | `reference_documents`, checksum-verified on load; supporting references only, not indexed. Knowledge page → *Original documents* |
+| 19 ICD-10-CM codes | Code table `ICD-10-CM`, CMS FY2027 October 2026 release, valid for dates of service 2026-10-01 to 2027-03-31; outside that window a code is reported as not verified |
+| 22 CPT/HCPCS codes | Code tables `CPT`/`HCPCS`: short service labels per workflow (not AMA descriptors) |
+| 8 modifiers (guide p. 5) | Code table `MODIFIER`: the review question to answer from the record (`data/sample/pcp_lab_v4_modifiers.csv`) |
+| 40 historical cases | Past fixes with `data_origin=synthetic`, plus procedure, DX, workflow, billing setting, service and linked note |
+
+**Previous fixes retrieval.** When the question names a procedure that has claim-line cases, cases are matched *exactly* on payer, plan, denial code (CARC), procedure and diagnosis, and on billing setting, group code and state when given. Modifiers and RARCs are shown as match context, not filters. Up to three cases are returned in ID order, successful and unsuccessful alike, each with case ID, root cause, corrective action, documents reviewed, payment outcome and why it matched. A missing payer, plan or denial code, two diagnoses on one line, an unverified diagnosis or two plans in one question returns no case (with a notice) rather than a case from another payer. Outcomes are never turned into success rates.
+
+**Answers** follow: Denial explanation · Likely root cause · Applicable payer policy · CPT, DX and modifier review · Similar previous fixes · Recommended resolution · Supporting documents, then a server-built *Sources and references* list that separates official payer guidance (summaries), internal guidance, code tables and synthetic historical examples. Policy summaries are limited to the claim's workflow (Laboratory or Family medicine), and the summary linked to a matched case is shown first if it passes the payer, plan and date filters.
+
+**Chat page.** Two workflow cards (Laboratory: 25 cases, 22 independent lab and 3 office lab; Family medicine: 15 cases) with code buttons and every example claim line, suggested demonstration questions, a diagnosis and modifier reference, previous-fix cards with outcome badges (paid, partially paid, denial upheld, pending) and a claim-line card with procedure, DX and modifier information. Free-text questions work the same way; follow-ups keep the claim line and replace only what you change ("What if the documented DX was E11.9 instead?").
+
+**Checks.** `scripts/check_pcp_lab.py` runs the package's own `checks.py`, unchanged, against the integrated pipeline. The package's `demo.py` / `Start_Demo.cmd` launcher (an in-memory adapter with its own database) is superseded by the integration and no longer works against the changed code; use `start.cmd`.
+
+Limits that come from the package: the summaries take effect 2026-12-19, so a date of service before that finds no summary; the diagnosis release covers 2026-10-01 to 2027-03-31; the 21 summaries cover selected topics, not every policy for every code; the cases are fictional. The package's START_HERE asks to keep the package and publisher documents private, so `PCP_and_Lab_Demo_V4/Originals/` and the guide PDF are git-ignored.
 
 ## Quick start (Windows)
 
@@ -99,7 +125,8 @@ Automated download is off for every source until an authorised person sets `lice
 
 ```powershell
 $py = ".\.venv\Scripts\python.exe"
-& $py -m pytest                                        # 81 tests, offline
+& $py -m pytest                                        # 175 tests, offline
+& $py scripts\check_pcp_lab.py                         # the Lab/PCP package's own checks against the integrated pipeline
 & $py scripts\evaluate.py [--write]                    # 35 questions, deterministic, seconds
 & $py scripts\evaluate.py --llm --only Q01,Q07,Q27     # also generate answers with the local model (about 2 min each)
 & $py -m pip install -r requirements-dev.txt           # once, for the tools below
@@ -113,8 +140,9 @@ Evaluation uses an in-memory database and never touches `data/local`.
 ## Layout
 
 ```text
-backend/app/   api/ (chat, fixes, sources, health)  services/ (chat, fixes, query_parser, health)
-               retrieval/  llm/  ingestion/  security/  db/  models/  main.py  config.py
+backend/app/   api/ (chat, fixes, sources, health, knowledge)  services/ (chat, fixes, query_parser, health)
+               knowledge/ (knowledge packages: pcp_lab.py)  retrieval/  llm/  ingestion/  security/  db/  models/  main.py  config.py
+PCP_and_Lab_Demo_V4/  Laboratory and Family Medicine knowledge package (loaded at startup)
 backend/tests/ pytest suite
 config/        sources.yaml (source registry), payers.yaml (payer aliases, plan types), settings.yaml (tuning)
 data/sample/   synthetic fixtures: past_fixes.csv, policies/, code sample, eval/questions.yaml
@@ -127,7 +155,8 @@ scripts/       dev (launcher), seed_demo, ingest_sources, evaluate, check_enviro
 
 - **Synthetic content only.** No real payer, CMS or X12 document is indexed, and the past fixes are invented examples. Answers to real questions will mostly rely on the SOP and past fixes until real sources are imported.
 - **The model can still misstate things.** In testing it once described two PPO past fixes as HMO fixes; the prompt now labels plan mismatches explicitly, but the validator does not check every sentence against its source. A citation shows where a statement came from, not that the statement is right.
-- **Speed.** About 2 minutes per answer on this CPU. A GPU would cut this substantially.
+- **Speed.** About 2–3 minutes per answer on this CPU. A GPU would cut this substantially. If the computer sleeps during an answer, the request times out and the records-only view is shown.
+- **Model wording on Lab/PCP answers.** In live runs the 4B model sometimes attributed a detail to the wrong reference (e.g. a six-week interval from a case cited to the policy summary) and once described a modifier from general knowledge rather than the review prompt. Placeholder citations such as `[Rule 4]` or `[F#]` are removed and flagged automatically; other wording needs the usual review.
 - **Payer recognition is a fixed alias list** (`config/payers.yaml`). Unlisted payers are not recognised; add them there.
 - **Evaluation labels were written by the developer** and have not been reviewed by an RCM analyst.
 - **PHI guard is pattern-based** and cannot detect names.

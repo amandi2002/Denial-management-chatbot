@@ -1,0 +1,33 @@
+﻿Expected note,Synthetic question,What to check in the answer
+BC01,BCBS TX PPO. Our family doctor billed 99214. The established patient visit lasted 25 minutes. Could medical decision making support the level?,"Review MDM independently. Check problems, data and risk before drawing a conclusion from time."
+BC02,BCBS TX PPO. Our PCP billed 99213 with another procedure on the same day. It was bundled. Can we add modifier 25?,Check significant separate work by the same clinician and supporting documentation. No automatic modifier.
+BC03,BCBS TX PPO. An eligible ASO group denied repeat HbA1c 83036 after four months. Type 2 diabetes is stable and goals are met. What should we check?,Verify group applicability and monitoring history. Stable control with goals met points to six months. Check for changes.
+BC03,BCBS TX PPO. HbA1c 83036 was denied. We do not know whether the employer participates in lab management. Does this rule apply?,Keep applicability open. Confirm the group and plan first.
+UH01,UHC commercial PPO. Can staff time and patient waiting time count toward a 99214 office visit billed by time?,"Exclude both. Check the eligible clinician time, separate procedures and actual documentation."
+UH02,"UHC commercial PPO. A preventive 99396 was paid, but 99214 with modifier 25 was allowed at 50%. Is that an error?","Check the same-day conditions, independent problem work and contract. The reduction may match the policy."
+UH03,UHC commercial PPO. A lab billed 83036 for type 2 diabetes 60 days after another lab billed 83037. Does changing labs reset the A1c limit?,No. The same member shares a 90-day window across both codes and providers. Verify dates and indication.
+MC01,Original Medicare. An established patient visit was billed as 99214 with no total time in the note. What MDM documentation should we review?,"Check the reason, relevant findings, assessment and management plan. Missing time alone is inconclusive."
+MC02,Original Medicare. Our family doctor billed G0439 and 99214 on the same day. The E/M was bundled. When is modifier 25 appropriate?,Verify a distinct medically necessary problem service beyond the wellness visit and check the E/M line.
+MC03,Original Medicare. A repeat HbA1c 83036 was denied six weeks after a medication change for uncontrolled diabetes. What evidence matters?,"Check clinical reason, timing, treatment change and documented need. Earlier repeat testing can be supported."
+MC04,Original Medicare. The lab has an unsigned HbA1c requisition. Can an authenticated office note support the order?,"Look for specific test, treating clinician intent and medical necessity. The unsigned form alone is insufficient."
+NONE,UHC Medicare Advantage PPO. Can I apply the commercial 83036 rule?,No applicable note in this pack. Request the actual Medicare Advantage plan policy.
+NONE,Aetna PPO. What is the HbA1c 83036 frequency limit?,Outside the three payer scopes. No applicable note in this pack.
+NONE,BCBS TX PPO. DOS 2026-01-01. Should I apply this lab rule to an 83036 denial?,The note snapshot is later than the service date. Obtain the historical policy.
+BC04,BCBS TX PPO. Our new physician billed 99204. Another family doctor of the same specialty and subspecialty in our group saw this patient last year. Is the patient new?,Verify previous professional care and group. Changing clinicians alone does not reset status.
+BC04,BCBS TX PPO. Are 99203 and 99212 interchangeable for an office visit?,No. Check new versus established status and independently review MDM or qualifying time.
+BC04,BCBS TX PPO. What level of medical decision making should support an established patient 99215 when time is not used?,Review for high MDM. Check source criteria and documentation.
+BC05,BCBS TX PPO. Should we append modifier 33 to a service already identified as preventive?,No. Check the benefit and purpose. The code already identifies prevention.
+BC05,BCBS TX PPO. Can we put modifier 59 on an E/M line because it was bundled?,No. Review separate E/M work under modifier 25 criteria. Do not change automatically.
+BC06,BCBS TX PPO. A lab had to rerun a test after equipment failure. Only one result was reported. Can we use modifier 91?,No. A technical rerun is different from a clinically required subsequent result.
+BC07,BCBS TX PPO. A live telephone visit had no video. Does modifier 95 apply or should we review modifier 93?,Check audio-only eligibility for 93. 95 describes an interactive audio and video visit.
+UH04,UHC commercial PPO. An office lab billed 80053 and 82947 for the same glucose result. Why was glucose bundled?,Confirm the same collection and full panel. 82947 is a component of 80053.
+UH04,UHC commercial PPO. The lab reported 80048 and 80053 from one collection. Can we bill both panels?,Review overlapping components and the actual tests. Do not double bill shared work.
+UH05,UHC commercial PPO. Both 36415 and 36416 were reported by the same clinician on the same day. Can a modifier override the collection edit?,No. The capillary collection bundles into venipuncture under this rule.
+UH06,UHC commercial PPO. Our family doctor sent a specimen to an outside lab. May we use modifier 90 to bill for the test?,Verify provider classification. A non-reference office cannot obtain reimbursement simply by adding 90.
+UH07,UHC commercial PPO. Two same-day lab tests were necessary for treatment and produced separate results. Does modifier 91 apply?,"Review the necessity for the second result, orders, collection times and reports."
+MC05,Original Medicare. Is G2211 always denied when the base E/M has modifier 25 on an annual wellness visit day?,"Review the wellness exception, same practitioner, qualifying base service and relationship."
+MC06,Original Medicare. Does 81002 require modifier QW for a waived urinalysis?,CMS lists 81002 as an exception. Check the actual method and certification.
+MC06,Original Medicare. We have an 81003 urinalysis denial but do not know which analyzer was used. Can we just add modifier QW?,Obtain the device and CLIA details first. A specific waived example is not universal.
+MC07,Original Medicare. Our office received a CLIA certificate edit for a newly listed waived test. What do we verify?,"Verify the performing site, certificate, test system, date and applicable QW rule."
+NONE,UHC Medicare Advantage HMO. Can we apply the commercial collection policy to 36416?,No matching plan note. Request the actual Medicare Advantage policy.
+NONE,BCBS TX HMO. Can we use modifier 91 for a repeat lab?,No matching note in this PPO-only example. Confirm HMO policy scope.

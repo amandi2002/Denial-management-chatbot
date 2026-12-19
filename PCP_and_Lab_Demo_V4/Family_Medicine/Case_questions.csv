@@ -1,0 +1,16 @@
+﻿question,case,note,outcome
+"UHC commercial PPO. PCP office. CO-97 on 99214, DX I10. With a preventive visit. Compare prior cases and the evidence reviewed.",SYN-FM-UH01,UH02,partially_paid
+"BCBS TX PPO. PCP office. CO-97 on 99214, DX E78.5. Compare prior cases and the evidence reviewed.",SYN-FM-BC03,BC02,paid
+"Original Medicare. PCP office. CO-97 on 99214, DX I10. Compare prior cases and the evidence reviewed.",SYN-FM-MC07,MC02,paid
+"UHC commercial PPO. PCP office. CO-97 on 99214, DX I10. With a preventive visit. Compare prior cases and the evidence reviewed.",SYN-FM-UH02,UH02,upheld
+"BCBS TX PPO. PCP office. CO-50 on 99203, DX J06.9. Compare prior cases and the evidence reviewed.",SYN-FM-BC12,BC04,pending
+"BCBS TX PPO. PCP office. CO-50 on 99204, DX J06.9. Compare prior cases and the evidence reviewed.",SYN-FM-BC01,BC04,paid
+"BCBS TX PPO. PCP office. CO-4 on 99212, DX J06.9. Compare prior cases and the evidence reviewed.",SYN-FM-BC09,BC07,pending
+"BCBS TX PPO. PCP office. CO-4 on 99213, DX R05.9. Compare prior cases and the evidence reviewed.",SYN-FM-BC04,BC05,pending
+"Original Medicare. PCP office. CO-50 on 99213, DX R53.83. Compare prior cases and the evidence reviewed.",SYN-FM-MC09,MC01,paid
+"UHC commercial PPO. PCP office. CO-50 on 99213, DX E03.9. Compare prior cases and the evidence reviewed.",SYN-FM-UH10,UH01,pending
+"BCBS TX PPO. PCP office. CO-50 on 99215, DX I10. Compare prior cases and the evidence reviewed.",SYN-FM-BC02,BC04,upheld
+"BCBS TX PPO. PCP office. CO-4 on 99396, DX Z00.00. Compare prior cases and the evidence reviewed.",SYN-FM-BC13,BC05,paid
+"Original Medicare. PCP office. CO-151 on G0438, DX Z00.00. Compare prior cases and the evidence reviewed.",SYN-FM-MC13,MC02,upheld
+"Original Medicare. PCP office. CO-151 on G0439, DX Z00.01. Compare prior cases and the evidence reviewed.",SYN-FM-MC14,MC02,pending
+"Original Medicare. PCP office. CO-97 on G2211, DX E11.9. Compare prior cases and the evidence reviewed.",SYN-FM-MC08,MC05,paid

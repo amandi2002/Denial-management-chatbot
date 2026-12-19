@@ -1,15 +1,14 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, chatStream } from "../api";
+import { ClaimLineCard, PreviousFixes } from "../components/CaseCards";
 import Markdown from "../components/Markdown";
 import ReferencePanel, { type Reference } from "../components/ReferencePanel";
+import WorkflowPicker from "../components/WorkflowPicker";
 import type { ChatMessage, ConversationSummary, Details } from "../types";
 
-const EXAMPLES = [
-  "I have a claim from BCBS TX PPO which was denied for CO 197. How can I fix this?",
-  "UHC denied a claim with CO-16 and N290. What should I check?",
-  "Aetna PPO denial CO-50, what usually fixes it?",
-  "What does PR-204 mean and what are my options?",
-];
+const SOURCE_KIND: Record<string, string> = {
+  official_summary: "Official (summary)", payer_document: "Payer", internal_guidance: "Internal", general_reference: "Reference",
+};
 
 function relTime(iso: string): string {
   const d = new Date(iso);
@@ -30,7 +29,7 @@ function findRef(details: Details | null, ref: string): Reference | null {
   return null;
 }
 
-function AssistantMessage({ m, onOpen }: { m: ChatMessage; onOpen: (r: Reference) => void }) {
+function AssistantMessage({ m, onOpen, followUp, onSend }: { m: ChatMessage; onOpen: (r: Reference) => void; followUp?: string; onSend?: (q: string) => void }) {
   const d = m.details;
   const cite = (ref: string) => { const r = findRef(d, ref); if (r) onOpen(r); };
   return (
@@ -38,6 +37,8 @@ function AssistantMessage({ m, onOpen }: { m: ChatMessage; onOpen: (r: Reference
       {d && d.notices.length > 0 && (
         <div className="notices">{d.notices.map((n, i) => <p key={i} className="notice">{n}</p>)}</div>
       )}
+      {d && <ClaimLineCard d={d} onOpen={onOpen} />}
+      {d && <PreviousFixes fixes={d.fixes} onOpen={onOpen} />}
       {m.content ? <Markdown text={m.content} onCite={cite} /> : m.pending && <p className="muted typing">{m.status || "Working…"}</p>}
       {m.error && <p className="error" role="alert">{m.error}</p>}
       {d && d.warnings.length > 0 && (
@@ -48,32 +49,44 @@ function AssistantMessage({ m, onOpen }: { m: ChatMessage; onOpen: (r: Reference
       )}
       {d && !m.pending && (
         <div className="refs">
-          {d.codes.filter((c) => c.code_type !== "GROUP").map((c) => (
+          {d.codes.filter((c) => c.code_type === "CARC" || c.code_type === "RARC").map((c) => (
             <button key={c.ref} className="chip chip-C" onClick={() => onOpen({ kind: "code", item: c })} title={c.description ?? "Not found"}>
               {c.ref} · {c.code_type} {c.code}
             </button>
           ))}
           {d.sources.map((s) => (
             <button key={s.ref} className="chip chip-P" onClick={() => onOpen({ kind: "source", item: s })} title={s.title}>
-              {s.ref} · {s.policy_number || s.title}
+              {s.ref} · {s.evidence_type ? `${SOURCE_KIND[s.evidence_type]} · ` : ""}{s.policy_number || s.title}{s.source_id === "PCP-LAB-V4" ? ` (${s.title.slice(-4)})` : ""}
             </button>
           ))}
           {d.fixes.map((f) => (
             <button key={f.ref} className="chip chip-F" onClick={() => onOpen({ kind: "fix", item: f })} title={f.root_cause}>
-              {f.ref} · {f.fix_ref} ({f.outcome_label.toLowerCase()})
+              {f.ref} · {f.fix_ref} ({f.outcome_label.toLowerCase()}){f.data_origin === "synthetic" ? " · synthetic" : ""}
             </button>
           ))}
         </div>
       )}
       {d && !m.pending && (
         <p className="meta">
-          {d.generation_mode === "fallback" ? "Model unavailable: answer built from the matched records only" : m.model ? `Answered by ${m.model}` : ""}
+          {d.generation_mode === "fallback" ? "Reference view: the local model was unavailable, so only the matched records are listed" : m.model ? `Answered by ${m.model}` : ""}
           {m.latency_ms ? ` · ${(m.latency_ms / 1000).toFixed(1)} s` : ""}
           {" · Review before acting; nothing is sent to the payer."}
         </p>
       )}
+      {followUp && onSend && !m.pending && (
+        <div className="follow-up"><span className="muted small">Try a follow-up:</span>
+          <button type="button" onClick={() => onSend(followUp)}>{followUp}</button></div>
+      )}
     </div>
   );
+}
+
+// The demonstration follow-up for the Medicare HbA1c example (diagnosis change on the same claim line).
+function followUpFor(question: string | undefined): string | undefined {
+  if (question && /Original Medicare/i.test(question) && /\b83036\b/.test(question) && /CO-50/i.test(question) && /E11\.65/.test(question)) {
+    return "What if the documented DX was E11.9 instead?";
+  }
+  return undefined;
 }
 
 export default function ChatPage() {
@@ -179,22 +192,22 @@ export default function ChatPage() {
         <div className="messages" aria-live="polite">
           {messages.length === 0 && (
             <div className="empty">
-              <h2>Ask about a denial</h2>
-              <p className="muted">Name the payer, plan and denial code. Answers come from the code tables, indexed policies and SOPs, and your team's past fixes.</p>
-              <div className="examples">
-                {EXAMPLES.map((ex) => <button key={ex} onClick={() => send(ex)}>{ex}</button>)}
-              </div>
+              <h2>Choose a billing workflow</h2>
+              <p className="muted">Pick a code and an example claim line, or type your own question. Name the payer, plan, denial code, procedure and diagnosis
+                for the disputed line. Answers combine the code tables, payer policy summaries, internal SOPs and previous fixes; every historical case shown here is fictional.</p>
+              <WorkflowPicker onSend={send} />
             </div>
           )}
-          {messages.map((m) => m.role === "user"
+          {messages.map((m, i) => m.role === "user"
             ? <div key={m.id} className="msg msg-user">{m.content}</div>
-            : <AssistantMessage key={m.id} m={m} onOpen={setReference} />)}
+            : <AssistantMessage key={m.id} m={m} onOpen={setReference} onSend={send}
+                followUp={i === messages.length - 1 ? followUpFor(messages[i - 1]?.content) : undefined} />)}
           <div ref={endRef} />
         </div>
         <form className="composer" onSubmit={(e) => { e.preventDefault(); send(input); }}>
           <label htmlFor="q" className="sr-only">Your question</label>
           <textarea id="q" value={input} onChange={(e) => setInput(e.target.value)} maxLength={4000} rows={2}
-            placeholder="e.g. BCBS TX PPO claim denied CO 197, how do I fix it?"
+            placeholder="e.g. Original Medicare. Independent lab. CO-50 on 83036, DX E11.65"
             onKeyDown={(e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); send(input); } }} />
           <button className="primary" type="submit" disabled={busy || !input.trim()}>{busy ? "Answering…" : "Send"}</button>
         </form>

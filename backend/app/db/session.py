@@ -52,10 +52,31 @@ def get_engine() -> Engine:
 
 
 def create_schema() -> None:
-    """Create any missing tables. Existing tables are left untouched (no migrations in this simple build)."""
+    """Create any missing tables, then add any missing nullable columns to existing tables.
+    Columns are only ever added (never altered or dropped), so existing data is preserved."""
     from app.db.models import Base
 
-    Base.metadata.create_all(get_engine())
+    engine = get_engine()
+    Base.metadata.create_all(engine)
+    _add_missing_columns(engine, Base.metadata)
+
+
+def _add_missing_columns(engine: Engine, metadata) -> None:
+    from sqlalchemy import inspect, text
+
+    insp = inspect(engine)
+    with engine.begin() as conn:
+        for table in metadata.sorted_tables:
+            if not insp.has_table(table.name):
+                continue
+            have = {c["name"] for c in insp.get_columns(table.name)}
+            for col in table.columns:
+                if col.name in have:
+                    continue
+                if not col.nullable:
+                    raise RuntimeError(f"Column {table.name}.{col.name} is missing and NOT NULL; migrate the database manually.")
+                ddl = col.type.compile(dialect=engine.dialect)
+                conn.execute(text(f'ALTER TABLE "{table.name}" ADD COLUMN "{col.name}" {ddl}'))
 
 
 def get_sessionmaker() -> sessionmaker[Session]:

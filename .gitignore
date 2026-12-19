@@ -18,6 +18,10 @@ data/processed/
 data/local/
 !data/**/.gitkeep
 
+# Knowledge package: publisher documents stay private (see PCP_and_Lab_Demo_V4/START_HERE.txt)
+PCP_and_Lab_Demo_V4/Originals/
+PCP_and_Lab_Demo_V4/PCP_and_Lab_Guide_V4.pdf
+
 # Frontend
 frontend/node_modules/
 frontend/dist/
